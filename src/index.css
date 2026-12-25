@@ -1,0 +1,49 @@
+@import '@fontsource-variable/figtree';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Look colours (--bg … --spark) are set from src/domain/settings.ts LOOKS; these are the Lagoon defaults. */
+:root {
+  --bg: 240 249 247; --surface: 255 255 255; --raised: 222 241 237; --line: 200 226 221; --accent: 0 112 104; --spark: 198 60 36;
+  --ink: 24 28 34; --muted: 82 90 102; --accent-ink: 255 255 255; --danger: 178 34 34; --warn: 140 82 0; --ok: 18 110 62;
+  /* One steady colour per kind of record, in every look */
+  --h-case: 200 62 34; --h-research: 112 64 202; --h-cpd: 162 88 0; --h-audit: 26 118 58; --h-teaching: 18 98 190; --h-clinical: 0 114 120; --h-document: 84 88 164; --h-achievement: 188 28 108; --h-career: 14 92 142; --h-plan: 178 50 78; --h-technique: 126 74 30; --h-task: 86 92 104;
+  --tile-ink: 255 255 255; --logo-hot: 255 168 132; --wood: 122 84 56;
+  --row-y: 0.75rem;
+  color-scheme: light;
+}
+.dark {
+  --bg: 11 27 30; --surface: 18 38 42; --raised: 28 53 58; --line: 42 70 76; --accent: 72 214 196; --spark: 255 146 118;
+  --ink: 240 241 243; --muted: 178 184 194; --accent-ink: 12 16 20; --danger: 255 148 138; --warn: 246 194 98; --ok: 120 220 158;
+  --h-case: 255 142 112; --h-research: 192 164 255; --h-cpd: 250 190 88; --h-audit: 124 216 146; --h-teaching: 128 186 255; --h-clinical: 94 212 214; --h-document: 172 176 246; --h-achievement: 255 146 200; --h-career: 126 202 240; --h-plan: 255 150 170; --h-technique: 230 180 134; --h-task: 190 196 206;
+  --tile-ink: 14 18 24; --logo-hot: 190 44 18; --wood: 142 112 88;
+  color-scheme: dark;
+}
+[data-density='compact'] { --row-y: 0.5rem; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+html[data-font='sm'] { font-size: 15px; } html[data-font='lg'] { font-size: 17.5px; } html[data-font='xl'] { font-size: 19.5px; }
+body { @apply bg-bg text-ink antialiased; overflow-x: clip; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+* { min-width: 0; }
+button, a, label, input, select, textarea, summary { touch-action: manipulation; }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 3px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 8px; }
+/* 16px stops iPhones from zooming in when a field is tapped */
+input, select, textarea { font-size: max(16px, 1rem); }
+input[type='date'], input[type='time'] { -webkit-appearance: none; appearance: none; text-align: left; }
+input::-webkit-date-and-time-value { text-align: left; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) { .tile { border: 1px solid; } }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.scrollbar-none::-webkit-scrollbar { display: none; } .scrollbar-none { scrollbar-width: none; }
+.row-lazy > li { content-visibility: auto; contain-intrinsic-size: auto 64px; }
+.tile { display: inline-flex; align-items: center; justify-content: center; flex: none; background: rgb(var(--h)); color: rgb(var(--tile-ink)); }
+@keyframes op-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes op-sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes op-sway { from { transform: rotate(-.7deg); } to { transform: rotate(.7deg); } }
+.anim-in { animation: op-in .2s ease-out both; }
+.anim-sheet { animation: op-sheet .22s cubic-bezier(.2,.8,.2,1) both; }
+
+.sway { animation: op-sway 7s ease-in-out infinite alternate; }
+@media print { .no-print { display: none !important; } }

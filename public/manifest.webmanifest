@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "OrthoPortfolio",
+  "short_name": "OrthoPortfolio",
+  "description": "Private professional portfolio and surgical logbook for orthopaedic surgeons.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F0F9F7",
+  "theme_color": "#F0F9F7",
+  "categories": ["medical", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Record", "url": "./#record", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "Add an operation", "url": "./#add-case", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] }
+  ]
+}
