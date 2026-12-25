@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data: https://script.google.com https://script.googleusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>OrthoPortfolio</title>
     <meta name="claude:search" content="A private, voice-first professional portfolio for orthopaedic surgeons. Dictate the day's operations, research, audits or courses, review the suggested entries and save them to a surgical logbook, theatre list, technique playbook, research tracker, CPD record and international career planner. Colourful, personal themes in light and dark; data stays in the browser, with versions and backups." />
@@ -17,9 +18,14 @@
     <meta name="format-detection" content="telephone=no" />
     <meta name="referrer" content="no-referrer" />
     <script src="./boot.js"></script>
+    <script type="module" crossorigin src="./index-BJz24DE3.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-DDHZk2Uz.css">
   </head>
   <body>
-    <div id="root"><div style="font:15px system-ui;padding:40px;color:#6b6e73">Loading OrthoPortfolio…</div></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root"><div style="font:15px/1.6 system-ui;padding:40px;color:#5f6268;max-width:34rem">
+      <style>@keyframes op-late{to{visibility:visible}}.op-late{visibility:hidden;animation:op-late 0s 8s forwards}</style>
+      Loading OrthoPortfolio…
+      <p class="op-late"><b>Still here?</b> Refresh the page once. If that doesn’t help, some of the app’s files are missing from this site: upload every file from inside “OrthoPortfolio website.zip”, then wait a few minutes. Your records are safe on this device.</p>
+    </div></div>
   </body>
 </html>

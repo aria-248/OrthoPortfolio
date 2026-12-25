@@ -1,11 +1,12 @@
 /* Makes the app open without a connection. Records live in IndexedDB, never here. */
 /* The build replaces the next line with the list of files and a version, so every release is noticed. */
-const BUILD = {"version":"b5a077ff0b83","files":["apple-touch-icon.png","assets/Career-CbkYgwLk.js","assets/Cases-D-Y4CwIl.js","assets/Inbox-BKNh9s6E.js","assets/Portfolio-4MkuPtso.js","assets/Settings-CwB6VEjw.js","assets/calendar-l8KpsPFP.js","assets/calendar-plus-UkNHu_9k.js","assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","assets/file-text-D3_YmIzd.js","assets/index-6Va1PrMT.css","assets/index-JmSWQwMy.js","assets/pdfmake-DPhK0bie.js","assets/vfs_fonts-BDGXZ5xe.js","boot.js","icon-192.png","icon-512.png","icon-maskable.png","icon.svg","manifest.webmanifest"]};
+const BUILD = {"version":"8a07fe503752","files":["Career-azvDCSaJ.js","Cases-BoIpOt4-.js","Exports-CgjlwoFG.js","Inbox-DiBcjXuw.js","Portfolio-qjxBMxjH.js","Settings-uCQd6hYs.js","apple-touch-icon.png","boot.js","figtree-latin-ext-wght-normal-DCwSJGxG.woff2","figtree-latin-wght-normal-D_ZTVpCC.woff2","file-text-DheLd0Cg.js","icon-192.png","icon-512.png","icon-maskable.png","icon.svg","index-BJz24DE3.js","index-DDHZk2Uz.css","manifest.webmanifest","pdfmake-BSTSHf60.js","vfs_fonts-BCRM-tO7.js"]};
 const CACHE = 'op-' + BUILD.version;
 
 self.addEventListener('install', (e) => {
+  // 'reload' skips the browser's own cache, or a new version could be stored with an old page (GitHub Pages lets pages be reused for 10 minutes)
   // Not activated until the user agrees, so files never change under an open page
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', ...BUILD.files.map((f) => './' + f)])));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', ...BUILD.files.map((f) => './' + f)].map((u) => new Request(u, { cache: 'reload' })))));
 });
 self.addEventListener('message', (e) => {
   if (e.data === 'update-now') self.skipWaiting();
@@ -28,5 +29,5 @@ self.addEventListener('fetch', (e) => {
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
-  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((cs) => (cs[0] ? cs[0].focus() : self.clients.openWindow('./'))));
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((cs) => (cs[0] ? cs[0].focus() : self.clients.openWindow(e.notification.tag && e.notification.tag.startsWith('todo') ? './#todo' : './'))));
 });
